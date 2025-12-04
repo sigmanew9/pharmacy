@@ -49,7 +49,7 @@ class Layout {
     }
     
     public static function formatCurrency($amount) {
-        return number_format($amount, 2) . ' ر.ي';
+        return number_format($amount, 2) . ' ريال يمني';
     }
     
     public static function getTimeAgo($datetime) {

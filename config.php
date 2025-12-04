@@ -1,6 +1,6 @@
 <?php
 // Set timezone
-date_default_timezone_set('Asia/Riyadh');
+date_default_timezone_set('Asia/Aden');
 
 // Database configuration
 define('DB_HOST', 'localhost');

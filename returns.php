@@ -148,7 +148,7 @@ function loadSaleItems() {
                         data-batch-id="${item.batch_id || ''}"
                         data-unit="${item.unit_sold}"
                         data-quantity="${item.quantity}"
-                        data-price="${item.price_at_moment}">${item.product_name} - ${item.quantity} ${item.unit_sold} - ${item.price_at_moment} ر.ي</option>`;
+                        data-price="${item.price_at_moment}">${item.product_name} - ${item.quantity} ${item.unit_sold} - ${item.price_at_moment} ريال يمني</option>`;
                 });
                 $('#sale-items').html(html);
                 $('#return-details').hide();
@@ -236,7 +236,7 @@ function addReturn() {
         dataType: 'json',
         success: function(response) {
             if (response.success) {
-                alert('تم إرجاع المنتج بنجاح | Product returned successfully\nالمبلغ المرتجع: ' + response.return_amount.toFixed(2) + ' ر.ي');
+                alert('تم إرجاع المنتج بنجاح | Product returned successfully\nالمبلغ المرتجع: ' + response.return_amount.toFixed(2) + ' ريال يمني');
                 $('#addReturnModal').modal('hide');
                 $('#add-return-form')[0].reset();
                 $('#return-details').hide();
@@ -289,7 +289,7 @@ function displayReturns(returns) {
                 <td>${ret.return_date}</td>
                 <td>${ret.product_name || '-'}</td>
                 <td>${ret.quantity} ${ret.unit_returned}</td>
-                <td><strong>${amount.toFixed(2)} ر.ي</strong></td>
+                <td><strong>${amount.toFixed(2)} ريال يمني</strong></td>
                 <td>${ret.return_reason || '-'}</td>
                 <td>${ret.returned_by_name || ret.username || '-'}</td>
             </tr>
@@ -297,7 +297,7 @@ function displayReturns(returns) {
     });
     
     html += '</tbody></table></div>';
-    html += `<div class="mt-3"><strong>إجمالي المرتجعات | Total Returns: ${total.toFixed(2)} ر.ي</strong></div>`;
+    html += `<div class="mt-3"><strong>إجمالي المرتجعات | Total Returns: ${total.toFixed(2)} ريال يمني</strong></div>`;
     $('#returns-list').html(html);
 }
 </script>

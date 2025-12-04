@@ -132,7 +132,7 @@ ob_start();
                                     <?php foreach ($product['units'] as $unit): ?>
                                     <tr>
                                         <td><?php echo htmlspecialchars($unit['unit_name']); ?></td>
-                                        <td><?php echo number_format($unit['price'], 2); ?> ر.ي</td>
+                                        <td><?php echo number_format($unit['price'], 2); ?> ريال يمني</td>
                                         <td><?php echo $unit['quantity_in_unit']; ?></td>
                                         <td><?php echo $unit['is_default'] ? '<span class="badge bg-success">نعم</span>' : ''; ?></td>
                                         <td>

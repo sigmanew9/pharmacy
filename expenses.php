@@ -181,7 +181,7 @@ function displayExpenses(expenses) {
             <tr>
                 <td>${expense.expense_date}</td>
                 <td>${expense.expense_type_name || '-'}</td>
-                <td><strong>${parseFloat(expense.amount).toFixed(2)} ر.ي</strong></td>
+                <td><strong>${parseFloat(expense.amount).toFixed(2)} ريال يمني</strong></td>
                 <td>${expense.note || '-'}</td>
                 <td>${expense.created_by_name || expense.username || '-'}</td>
                 <td>
@@ -194,7 +194,7 @@ function displayExpenses(expenses) {
     });
     
     html += '</tbody></table></div>';
-    html += `<div class="mt-3"><strong>الإجمالي | Total: ${total.toFixed(2)}ر.ي</strong></div>`;
+    html += `<div class="mt-3"><strong>الإجمالي | Total: ${total.toFixed(2)} ريال يمني</strong></div>`;
     $('#expenses-list').html(html);
 }
 

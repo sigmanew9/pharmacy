@@ -6,8 +6,8 @@ $dashboardController = new DashboardController();
 $stats = $dashboardController->getStats();
 $recentSales = $dashboardController->getRecentSales(10);
 $lowStockProducts = $dashboardController->getLowStockProducts(5);
-$nearExpiryProducts = $dashboardController->getNearExpiryProducts(5);
-$expiredProducts = $dashboardController->getExpiredProducts(5);
+// $nearExpiryProducts = $dashboardController->getNearExpiryProducts(5);
+// $expiredProducts = $dashboardController->getExpiredProducts(5);
 
 $role = strtolower($_SESSION['role']);
 $page_title = $role === 'admin' ? 'لوحة التحكم | Admin Dashboard' : 'لوحة التحكم | Employee Dashboard';
@@ -157,49 +157,7 @@ ob_start();
         </div>
         <?php endif; ?>
         
-        <?php if (!empty($nearExpiryProducts)): ?>
-        <div class="content-card mb-3">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-clock me-2"></i>قريب من الانتهاء | Near Expiry</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-unstyled mb-0">
-                    <?php foreach (array_slice($nearExpiryProducts, 0, 5) as $batch): ?>
-                    <li class="mb-2">
-                        <strong><?php echo htmlspecialchars($batch['product_name']); ?></strong>
-                        <br>
-                        <small class="text-muted">
-                            <?php echo date('Y-m-d', strtotime($batch['expiry_date'])); ?>
-                            (<?php echo $batch['days_to_expiry']; ?> يوم متبقي)
-                        </small>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </div>
-        <?php endif; ?>
-        
-        <?php if (!empty($expiredProducts)): ?>
-        <div class="content-card">
-            <div class="card-header bg-danger">
-                <h5 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>منتهي الصلاحية | Expired</h5>
-            </div>
-            <div class="card-body">
-                <ul class="list-unstyled mb-0">
-                    <?php foreach (array_slice($expiredProducts, 0, 5) as $batch): ?>
-                    <li class="mb-2">
-                        <strong><?php echo htmlspecialchars($batch['product_name']); ?></strong>
-                        <br>
-                        <small class="text-danger">
-                            <?php echo date('Y-m-d', strtotime($batch['expiry_date'])); ?>
-                            (منتهي منذ <?php echo abs($batch['days_expired']); ?> يوم)
-                        </small>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </div>
-        <?php endif; ?>
+
     </div>
 </div>
 

@@ -312,6 +312,20 @@ $isAdmin = User::isAdmin();
                         <span>المخزون | Inventory</span>
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'near_expiry_products.php' ? 'active' : ''; ?>" href="near_expiry_products.php">
+                        <i class="fas fa-clock"></i>
+                        <span>قريب الانتهاء | Near Expiry</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'expired_products.php' ? 'active' : ''; ?>" href="expired_products.php">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <span>منتهي الصلاحية | Expired</span>
+                    </a>
+                </li>
                 
                 <?php if ($isAdmin): ?>
                 <li class="nav-item">

@@ -43,12 +43,12 @@ ob_start();
                 <div class="border-top pt-3">
                     <div class="row mb-2">
                         <div class="col-6"><strong>المجموع الفرعي | Subtotal:</strong></div>
-                        <div class="col-6 text-end"><strong id="subtotal">0.00 ر.ي</strong></div>
+                        <div class="col-6 text-end"><strong id="subtotal">0.00 ريال يمني</strong></div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-12"><strong>الإجمالي | Total:</strong></div>
                         <div class="col-12 text-end">
-                            <h3 class="text-primary mb-0" id="total">0.00 ر.ي</h3>
+                            <h3 class="text-primary mb-0" id="total">0.00 ريال يمني</h3>
                         </div>
                     </div>
                     
@@ -213,7 +213,7 @@ function showProductModal() {
     
     if (selectedProduct.units && selectedProduct.units.length > 0) {
         selectedProduct.units.forEach(unit => {
-            html += `<option value="${unit.id}" data-price="${unit.price}" data-quantity="${unit.quantity_in_unit}">${unit.unit_name} - ${unit.price} ر.ي</option>`;
+            html += `<option value="${unit.id}" data-price="${unit.price}" data-quantity="${unit.quantity_in_unit}">${unit.unit_name} - ${unit.price} ريال يمني</option>`;
         });
     } else {
         html += `<option>لا توجد وحدات | No units available</option>`;
@@ -308,8 +308,8 @@ function updateCart() {
     if (cart.length === 0) {
         $('#cart-items').html('<p class="text-center text-muted py-4">السلة فارغة | Cart is empty</p>');
         $('#complete-sale').prop('disabled', true);
-        $('#subtotal').text('0.00 ر.ي');
-        $('#total').text('0.00 ر.ي');
+        $('#subtotal').text('0.00 ريال يمني');
+        $('#total').text('0.00 ريال يمني');
         return;
     }
     
@@ -338,15 +338,15 @@ function updateCart() {
                                onchange="updateQuantity(${index}, 0, $(this).val())">
                         <button onclick="updateQuantity(${index}, 1)">+</button>
                     </div>
-                    <strong>${(itemTotal).toFixed(2)} ر.ي</strong>
+                    <strong>${(itemTotal).toFixed(2)} ريال يمني</strong>
                 </div>
             </div>
         `;
     });
     
     $('#cart-items').html(html);
-    $('#subtotal').text(subtotal.toFixed(2) + ' ر.ي');
-    $('#total').text(subtotal.toFixed(2) + ' ر.ي');
+    $('#subtotal').text(subtotal.toFixed(2) + ' ريال يمني');
+    $('#total').text(subtotal.toFixed(2) + ' ريال يمني');
     $('#complete-sale').prop('disabled', false);
 }
 

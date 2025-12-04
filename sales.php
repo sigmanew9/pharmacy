@@ -22,19 +22,19 @@ ob_start();
     </div>
     <div class="col-md-3 mb-3">
         <div class="stats-card">
-            <h3 class="mb-0" id="total-revenue">0.00 ر.ي</h3>
+            <h3 class="mb-0" id="total-revenue">0.00 ريال يمني</h3>
             <p class="text-muted mb-0">إجمالي الإيرادات | Total Revenue</p>
         </div>
     </div>
     <div class="col-md-3 mb-3">
         <div class="stats-card">
-            <h3 class="mb-0" id="average-sale">0.00 ر.ي</h3>
+            <h3 class="mb-0" id="average-sale">0.00 ريال يمني</h3>
             <p class="text-muted mb-0">متوسط البيع | Average Sale</p>
         </div>
     </div>
     <div class="col-md-3 mb-3">
         <div class="stats-card">
-            <h3 class="mb-0" id="today-sales">0.00 ر.ي</h3>
+            <h3 class="mb-0" id="today-sales">0.00 ريال يمني</h3>
             <p class="text-muted mb-0">مبيعات اليوم | Today's Sales</p>
         </div>
     </div>
@@ -113,8 +113,8 @@ function loadStats() {
             if (response.success && response.data) {
                 const stats = response.data;
                 $('#total-sales').text(stats.total_sales || 0);
-                $('#total-revenue').text((parseFloat(stats.total_revenue || 0)).toFixed(2) + ' ر.ي');
-                $('#average-sale').text((parseFloat(stats.average_sale || 0)).toFixed(2) + ' ر.ي');
+                $('#total-revenue').text((parseFloat(stats.total_revenue || 0)).toFixed(2) + ' ريال يمني');
+                $('#average-sale').text((parseFloat(stats.average_sale || 0)).toFixed(2) + ' ريال يمني');
             }
         }
     });
@@ -127,7 +127,7 @@ function loadStats() {
         dataType: 'json',
         success: function(response) {
             if (response.success && response.data) {
-                $('#today-sales').text((parseFloat(response.data.total_revenue || 0)).toFixed(2) + ' ر.ي');
+                $('#today-sales').text((parseFloat(response.data.total_revenue || 0)).toFixed(2) + ' ريال يمني');
             }
         }
     });
@@ -172,8 +172,8 @@ function displaySales(sales) {
                 <td>${date.toLocaleDateString('ar-SA')} ${date.toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})}</td>
                 <td>${sale.employee_name || sale.username || '-'}</td>
                 <td>
-                    <strong>${(parseFloat(sale.total_amount) - parseFloat(sale.return_amount || 0)).toFixed(2)} ر.ي</strong>
-                    ${parseFloat(sale.return_amount || 0) > 0 ? '<br><small class="text-danger">(مرتجع: ' + parseFloat(sale.return_amount).toFixed(2) + ' ر.ي)</small>' : ''}
+                    <strong>${(parseFloat(sale.total_amount) - parseFloat(sale.return_amount || 0)).toFixed(2)} ريال يمني</strong>
+                    ${parseFloat(sale.return_amount || 0) > 0 ? '<br><small class="text-danger">(مرتجع: ' + parseFloat(sale.return_amount).toFixed(2) + ' ريال يمني)</small>' : ''}
                 </td>
                 <td>
                     <button class="btn btn-sm btn-primary" onclick="viewSaleDetails(${sale.id})">
@@ -208,8 +208,8 @@ function displaySaleDetails(sale) {
             <strong>رقم البيع | Sale ID:</strong> #${sale.id}<br>
             <strong>التاريخ | Date:</strong> ${new Date(sale.created_at).toLocaleString('ar-SA')}<br>
             <strong>الموظف | Employee:</strong> ${sale.employee_name || sale.username || '-'}<br>
-            <strong>الإجمالي | Total:</strong> ${(parseFloat(sale.total_amount) - parseFloat(sale.return_amount || 0)).toFixed(2)} ر.ي
-            ${parseFloat(sale.return_amount || 0) > 0 ? '<br><strong class="text-danger">المرتجع | Returns:</strong> ' + parseFloat(sale.return_amount).toFixed(2) + ' ر.ي' : ''}
+            <strong>الإجمالي | Total:</strong> ${(parseFloat(sale.total_amount) - parseFloat(sale.return_amount || 0)).toFixed(2)} ريال يمني
+            ${parseFloat(sale.return_amount || 0) > 0 ? '<br><strong class="text-danger">المرتجع | Returns:</strong> ' + parseFloat(sale.return_amount).toFixed(2) + ' ريال يمني' : ''}
         </div>
         <hr>
         <h6>المنتجات | Products:</h6>
@@ -234,8 +234,8 @@ function displaySaleDetails(sale) {
                     <td>${item.product_name || '-'}</td>
                     <td>${item.unit_sold || '-'}</td>
                     <td>${item.quantity}</td>
-                    <td>${parseFloat(item.price_at_moment).toFixed(2)} ر.ي</td>
-                    <td>${itemTotal.toFixed(2)} ر.ي</td>
+                    <td>${parseFloat(item.price_at_moment).toFixed(2)} ريال يمني</td>
+                    <td>${itemTotal.toFixed(2)} ريال يمني</td>
                 </tr>
             `;
         });
